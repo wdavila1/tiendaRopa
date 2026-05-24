@@ -9,6 +9,14 @@ import SideColumnLayout from '~/layouts/SideColumnLayout.astro';
 import { getProductStock } from '~/lib/products.ts';
 import { unwrap } from '~/lib/util.ts';
 
+export async function getStaticPaths() {
+	return [
+		{ params: { collection: 'apparel' } },
+		{ params: { collection: 'stickers' } },
+		{ params: { collection: 'best-sellers' } },
+	];
+}
+
 const searchParams = Object.fromEntries(Astro.url.searchParams);
 
 const sort = z.enum(['price']).optional().parse(searchParams.sort);

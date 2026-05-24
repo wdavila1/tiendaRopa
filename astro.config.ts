@@ -9,7 +9,7 @@ export default defineConfig({
 	integrations: [tailwind({ applyBaseStyles: false }), icon(), solidJs()],
 	// Update to your storefront URL
 	site: 'https://shop.astro.build',
-	output: 'server',
+	output: 'hybrid',
 	adapter: netlify({ imageCDN: true }),
 	vite: {
 		build: {
@@ -85,10 +85,12 @@ export default defineConfig({
 				US_SHIPPING_RATE_ID: envField.string({
 					context: 'server',
 					access: 'secret',
+					optional: true,
 				}),
 				INTERNATIONAL_SHIPPING_RATE_ID: envField.string({
 					context: 'server',
 					access: 'secret',
+					optional: true,
 				}),
 			},
 		},

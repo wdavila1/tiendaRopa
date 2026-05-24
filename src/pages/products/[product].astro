@@ -13,6 +13,20 @@ import { unwrap } from '~/lib/util.ts';
 import { getImage } from 'astro:assets';
 import { ProductPrice } from '~/features/product/ProductPrice.tsx';
 
+export async function getStaticPaths() {
+	return [
+		{ params: { product: 'astro-icon-zip-up-hoodie' } },
+		{ params: { product: 'astro-logo-curve-bill-snapback-cap' } },
+		{ params: { product: 'astro-sticker-sheet' } },
+		{ params: { product: 'sticker-pack' } },
+		{ params: { product: 'astro-icon-unisex-shirt' } },
+		{ params: { product: 'astro-icon-gradient-sticker' } },
+		{ params: { product: 'astro-logo-beanie' } },
+		{ params: { product: 'lighthouse-100-sticker' } },
+		{ params: { product: 'houston-sticker' } },
+	];
+}
+
 applyDefaultCacheHeaders(Astro.response.headers);
 
 const id = unwrap(Astro.params.product, 'Product param not found');
